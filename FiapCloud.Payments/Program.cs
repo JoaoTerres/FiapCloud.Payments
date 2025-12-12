@@ -1,5 +1,6 @@
 using FiapCloud.Payments.Api.Config;
 using FiapCloud.Payments.Api.Middleware;
+using FiapCloud.Payments.Infra.Data;
 using FiapCloud.Payments.Infra.Messaging;
 
 
@@ -19,6 +20,8 @@ builder.Services.AddSingleton(new RabbitMqPublisher(
 ));
 
 var app = builder.Build();
+
+app.MigrateDatabase<AppDbContext>();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseSwaggerConfiguration(app.Environment);
